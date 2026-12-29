@@ -65,3 +65,32 @@ python -m unittest -v     # 8 tests
 **Why does it matter that a summary table and a prose log can drift apart?**
 
 Because the log is the evidence and the table is what everyone reads. When they drift, the table makes a claim nothing supports, and nobody notices until someone checks - which is usually a customer. This repository had exactly that: the table said 8 cases run and 7 passed, while the CSV held 6 passes, 1 observation and 1 blocked case. The fix is not care, it is a check that runs on every push and fails on disagreement.
+
+## Traceability
+
+`requirements.csv` lists what the session was supposed to verify; `traceability.csv` links each requirement to the case that covers it; `check_traceability.py` fails if the link is missing in either direction.
+
+```bash
+python3 check_traceability.py
+```
+
+```
+8 requirements, 8 cases, 8 links
+
+REQ-01  TC-01  The home page shows the navigation and the featured products
+REQ-02  TC-02  The catalogue lists every product with a name and a price
+REQ-03  TC-03  A product detail page shows the same name and price as its catalogue tile
+REQ-04  TC-04  Searching for a term that matches nothing returns no products
+REQ-05  TC-05  The cart reports that it is empty when nothing has been added
+REQ-06  TC-06  A login with a wrong password is refused and the user stays on the login page
+REQ-07  TC-07  The brand filter counts in the sidebar add up to the products shown
+REQ-08  TC-08  Adding a product to an empty cart creates one line at the catalogue price
+
+every requirement is covered and every case belongs to a requirement
+```
+
+It earned its place on the first run: the matrix was written from the case list and `TC-08`, the case that was blocked, belonged to no requirement at all. Either the case was testing something nobody asked for or a requirement was missing from the list - a requirement was missing, and `REQ-08` was written for it.
+
+## Interview question: when is a full regression run the right call, and when is a selective one?
+
+A full run is right when the change touches something shared - a build file, an authentication layer, a data migration - because the blast radius is unknown and the cheap answer is "prove everything still works". A selective run is right when the change is local and the traceability matrix can name the cases that reach it: change the cart total calculation, run the cart cases plus the ones that assert a total, and skip the search cases. The trap is a selective run whose selection is a guess rather than a mapping, which is exactly what the matrix above exists to prevent.
