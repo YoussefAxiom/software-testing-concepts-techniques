@@ -18,3 +18,5 @@ jobs:
         run: python -m unittest -v
       - name: Cross-check the committed run
         run: python check_run.py test-cases.csv execution-log.md
+      - name: Check the traceability matrix
+        run: python check_traceability.py
