@@ -1,0 +1,9 @@
+id,title,technique,feature,steps,test_data,expected_result,observed_result,verdict
+TC-01,Home page renders,Smoke,Home,Open /,,Navigation and 34 featured products each with a name and a price,Title Automation Exercise; 8 navigation links; 34 tiles with name and price,Pass
+TC-02,Catalogue lists the products,Smoke,Catalogue,Open /products,,A heading and product tiles with name and price,"ALL PRODUCTS, 34 tiles, Blue Top Rs. 500 first",Pass
+TC-03,Product detail matches its catalogue tile,Integration,Catalogue,"Open /product_details/1 and compare with the tile",Blue Top,Same name and same price,Blue Top Rs. 500 Women > Tops In Stock,Pass
+TC-04,Search with a term that matches nothing,Boundary value analysis,Search,"Search for zzzqqq",zzzqqq,Zero products and a message the user can act on,"Zero products, heading SEARCHED PRODUCTS, no empty-state message",Observation
+TC-05,Open the cart with nothing in it,State transition,Cart,Open /view_cart,,Says the cart is empty and offers a way back,"Cart is empty! Click here to buy products.",Pass
+TC-06,Login with a wrong password,Equivalence partitioning,Login,"Enter an unregistered-shaped email and a wrong password, submit",qa.probe.2026@example.com / WrongPass123,Refused with a generic message,"Stays on /login: Your email or password is incorrect!",Pass
+TC-07,Brand counts add up to the catalogue,Data validation,Catalogue,"Read every brand count, add them, compare with the product count",sidebar counts,Counts sum to the total product count,6+5+5+3+4+3+3+5 = 34 against 34 products,Pass
+TC-08,Add a product to an empty cart,State transition,Cart,"Open a product, add to cart, open the cart",Blue Top,One line quantity 1 with the catalogue price,Not run: the session was kept read-only,Blocked
