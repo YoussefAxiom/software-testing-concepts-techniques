@@ -1,0 +1,9 @@
+id,requirement,source
+REQ-01,The home page shows the navigation and the featured products,site navigation observed on 29 December 2026
+REQ-02,The catalogue lists every product with a name and a price,catalogue page
+REQ-03,A product detail page shows the same name and price as its catalogue tile,catalogue versus product detail
+REQ-04,Searching for a term that matches nothing returns no products,search on the catalogue
+REQ-05,The cart reports that it is empty when nothing has been added,cart page
+REQ-06,A login with a wrong password is refused and the user stays on the login page,login page
+REQ-07,The brand filter counts in the sidebar add up to the products shown,catalogue sidebar
+REQ-08,Adding a product to an empty cart creates one line at the catalogue price with quantity 1,cart page
