@@ -14,5 +14,5 @@
 | --- | --- | --- |
 | Uploaded | done | this repository |
 | Explained | done | the README separates what was expected from what was seen, and the checker explains the evidence rule |
-| Practiced | done | a real session run against a live site, with the log committed |
-| Mastered | **not claimed** | would need several sessions on a system that changes, with defects found and confirmed by a developer |
+| Practiced | **not recorded** | the rule is that this level needs Youssef to have solved an exercise himself; nothing stored here is evidence of that |
+| Mastered | **not recorded** | needs evidence beyond the level above, and the cell stays empty without it |
