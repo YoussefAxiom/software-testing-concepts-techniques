@@ -1,0 +1,3 @@
+العنوان: Release readiness gate: traceability, defects and test coverage
+الوصف: A small testing core that links test cases to requirements, tracks defects by severity and blocks a release while a blocker is open.
+المهارات: Software Testing, QA, Traceability, Python
